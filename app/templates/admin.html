@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Crear tarea · Nexo{% endblock %}
+{% block content %}
+<section class="workspace">
+  <div class="page-heading"><div><p class="eyebrow">ESPACIO DE TRABAJO / ADMINISTRACIÓN</p><h1>Un objetivo. Un responsable.</h1><p>Define el siguiente paso y asígnalo a una persona del equipo.</p></div><a href="/tasks" class="text-link">← Volver a las tareas</a></div>
+  <div class="form-layout"><form action="/admin/tasks" method="post" class="task-editor">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <p class="eyebrow">NUEVA TAREA</p><h2>¿Qué necesitamos hacer?</h2>
+    <label for="title">Título <span>*</span></label><input id="title" name="title" required maxlength="120" placeholder="Ej. Preparar la presentación del proyecto">
+    <label for="description">Descripción</label><textarea id="description" name="description" rows="5" maxlength="2000" placeholder="Añade el contexto y el resultado que esperas..."></textarea>
+    <label for="assignee_id">Asignar a <span>*</span></label><select id="assignee_id" name="assignee_id" required><option value="">Selecciona una persona</option>{% for person in users %}<option value="{{ person.id }}">{{ person.name }} ({{ person.username }})</option>{% endfor %}</select>
+    <div class="form-bottom"><span>La tarea comenzará como pendiente.</span><button class="button" type="submit">Crear tarea ↗</button></div>
+  </form><aside class="form-aside"><span class="aside-icon">✦</span><h2>La claridad<br>mueve al equipo.</h2><p>Un buen título explica la acción. Una buena descripción ayuda a entender cuándo estará terminada.</p><hr><p class="eyebrow">TU ROL</p><strong>Administrador</strong><p>Puedes crear tareas, asignarlas y consultar el avance de todo el equipo.</p></aside></div>
+</section>
+{% endblock %}

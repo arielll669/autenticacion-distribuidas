@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">MENOS RUIDO. MÁS AVANCE.</p>
+    <h1>Tu equipo,<br>en la misma<br><em>página.</em></h1>
+    <p class="hero-description">Organiza lo pendiente, comparte responsabilidades y convierte las tareas en progreso.</p>
+    <a class="button" href="/login">Iniciar sesión <span>↗</span></a>
+    <p class="login-note">Accede con la cuenta de tu equipo.</p>
+  </div>
+  <div class="hero-art" aria-label="Vista ilustrativa de la organización de tareas">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="mini-label">DEL PLAN A LA ACCIÓN</div>
+    <article class="preview-card"><div class="preview-top"><span class="status-dot"></span> TU ESPACIO DE TRABAJO <span>↗</span></div>
+      <h2>Lo importante,<br>siempre a la vista.</h2>
+      <div class="preview-task"><span class="check done">✓</span><div>Definir el siguiente paso<small>Completada</small></div><span class="mini-avatar">A</span></div>
+      <div class="preview-task"><span class="check progress">↗</span><div>Dar forma a las ideas<small>En progreso</small></div><span class="mini-avatar beige">N</span></div>
+      <div class="preview-task"><span class="check">○</span><div>Compartir los resultados<small>Pendiente</small></div><span class="mini-avatar">T</span></div>
+      <div class="progress-label"><span>Cada paso cuenta.</span><strong>2 / 3</strong></div><div class="progress-track"><span></span></div>
+    </article>
+    <div class="floating-note"><span>✦</span> Un equipo. Un siguiente paso.</div>
+  </div>
+</section>
+<section class="features" aria-label="Características"><div><span>01 /</span><strong>Responsabilidades claras</strong><p>Cada tarea tiene una persona a cargo.</p></div><div><span>02 /</span><strong>Progreso visible</strong><p>De pendiente a completada, sin perder el hilo.</p></div><div><span>03 /</span><strong>El acceso adecuado</strong><p>Un espacio acorde al rol de cada persona.</p></div></section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Todas las tareas' if is_admin else 'Mis tareas' }} · Nexo{% endblock %}
+{% block content %}
+<section class="workspace">
+  <div class="page-heading"><div><p class="eyebrow">ESPACIO DE TRABAJO / {{ 'ADMINISTRACIÓN' if is_admin else 'PERSONAL' }}</p><h1>{{ 'Cada tarea, en perspectiva.' if is_admin else 'Tu siguiente paso empieza aquí.' }}</h1><p>{{ 'Consulta el avance del equipo y asigna nuevas responsabilidades.' if is_admin else 'Estas son tus tareas. Actualiza su estado a medida que avanzas.' }}</p></div>{% if is_admin %}<a href="/admin" class="button">＋ Crear tarea</a>{% endif %}</div>
+  <div class="stats"><article><span>Total de tareas</span><strong>{{ total }}</strong><small>En este espacio</small></article><article><span><i class="dot pending"></i>Pendientes</span><strong>{{ stats.pendiente }}</strong><small>Por comenzar</small></article><article><span><i class="dot working"></i>En progreso</span><strong>{{ stats.en_progreso }}</strong><small>Un paso más cerca</small></article><article><span><i class="dot completed"></i>Completadas</span><strong>{{ stats.completada }}</strong><small>Objetivos alcanzados</small></article></div>
+  <div class="section-heading"><h2>{{ 'Tareas del equipo' if is_admin else 'Asignadas a ti' }} <span>{{ total }}</span></h2><span class="muted">{{ 'Vista de administrador' if is_admin else 'Solo tú puedes ver este espacio' }}</span></div>
+  <div class="task-list">
+    {% for task, assignee in rows %}
+    <article class="task-card">
+      <div class="task-number">{{ '%02d' | format(task.id) }}</div>
+      <div class="task-detail"><span class="badge {{ task.status }}">{{ statuses[task.status] }}</span><h3>{{ task.title }}</h3><p>{{ task.description or 'Sin descripción adicional.' }}</p><div class="assignee"><span class="mini-avatar">{{ assignee.name[0] }}</span>{{ assignee.name }}</div></div>
+      <form action="/tasks/{{ task.id }}/status" method="post" class="status-form"><input type="hidden" name="csrf" value="{{ session.csrf }}"><label for="status-{{ task.id }}">Actualizar estado</label><select id="status-{{ task.id }}" name="status">{% for value, label in statuses.items() %}<option value="{{ value }}" {% if task.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="button secondary" type="submit">Guardar cambio ↗</button></form>
+    </article>
+    {% else %}<div class="empty"><span>○</span><h3>Todo listo para empezar.</h3><p>{{ 'Crea la primera tarea y asígnala a tu equipo.' if is_admin else 'Cuando te asignen una tarea, aparecerá aquí.' }}</p></div>{% endfor %}
+  </div>
+</section>
+{% endblock %}

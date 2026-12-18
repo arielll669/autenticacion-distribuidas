@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · Nexo{% endblock %}
+{% block content %}
+<section class="error-page"><p class="eyebrow">{{ 'ACCESO RESTRINGIDO' if code in [401, 403] else 'NO PUDIMOS COMPLETAR LA ACCIÓN' }}</p><span class="error-code">{{ code }}</span><h1>{{ 'Este espacio requiere otro permiso.' if code == 403 else 'Vamos a retomar el camino.' }}</h1><p>{{ message }}</p>{% if session %}<a class="button" href="/tasks">Volver a mis tareas ↗</a>{% else %}<a class="button" href="/login">Iniciar sesión ↗</a>{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172a27">
+  <title>{% block title %}Nexo · Gestor de tareas{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Nexo, inicio"><span class="brand-mark">n.</span> nexo<span class="brand-dot">/</span><span class="brand-sub">TAREAS</span></a>
+    {% if session %}
+    <nav aria-label="Navegación principal">
+      <a href="/tasks" {% if page == 'tasks' %}aria-current="page"{% endif %}>{{ 'Todas las tareas' if is_admin else 'Mis tareas' }}</a>
+      {% if is_admin %}<a href="/admin" {% if page == 'admin' %}aria-current="page"{% endif %}>Crear tarea</a>{% endif %}
+    </nav>
+    <div class="account"><span class="avatar">{{ user.name[0] }}</span><div><strong>{{ user.name }}</strong><small>{{ 'Administrador' if is_admin else 'Usuario' }}</small></div>
+      <form action="/logout" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="logout" type="submit">Cerrar sesión ↗</button></form>
+    </div>
+    {% else %}<span class="top-note">Un espacio para avanzar juntos.</span>{% endif %}
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer><span>Nexo · Aplicaciones Distribuidas</span><span>Identidad con Keycloak <span class="status-dot"></span></span></footer>
+</body>
+</html>
